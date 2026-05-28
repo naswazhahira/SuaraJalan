@@ -1,0 +1,1552 @@
+/* ==========================================================================
+   1. VARIABEL WARNA
+   ========================================================================== */
+:root {
+    --bg-white: #FFFFFF;
+    --logo-orange: #E76002;
+    --nav-blue: #1E3A8A;
+    --hero-bg-transparent: rgba(30, 58, 138, 0.65);
+    --welcoming-title-orange: #FFA261;
+    --btn-gradient: linear-gradient(135deg, #F97316, #FFA261);
+}
+
+/* ==========================================================================
+   2. RESET & STYLES DASAR
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: var(--bg-white);
+    overflow-x: hidden;
+}
+
+/* Page Transition Overlay */
+.page-transition {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #1E3A8A, #6782CE);
+    z-index: 9999;
+    transform: translateY(100%);
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    pointer-events: none;
+}
+
+.page-transition.active {
+    transform: translateY(0);
+}
+
+/* ==========================================================================
+   3. HEADER / NAVBAR STYLING
+   ========================================================================== */
+.navbar {
+    width: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* TAHAP 1: PUTIH */
+.navbar.navbar-initial {
+    background: #FFFFFF;
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.05);
+}
+
+/* TAHAP 2: PUTIH + BLUR */
+.navbar.navbar-blur {
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+}
+
+/* TAHAP 3: BIRU */
+.navbar.navbar-blue {
+    background: linear-gradient(135deg, #1E3A8A, #6782CE);
+    backdrop-filter: none;
+    box-shadow: 0 4px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Warna teks - PUTIH */
+.navbar.navbar-initial .logo,
+.navbar.navbar-blur .logo {
+    color: var(--logo-orange);
+}
+.navbar.navbar-initial .logo span,
+.navbar.navbar-blur .logo span {
+    color: var(--nav-blue);
+}
+.navbar.navbar-initial .nav-link,
+.navbar.navbar-blur .nav-link {
+    color: var(--nav-blue);
+}
+.navbar.navbar-initial .profile-icon,
+.navbar.navbar-initial .login-text,
+.navbar.navbar-initial .profile-name,
+.navbar.navbar-blur .profile-icon,
+.navbar.navbar-blur .login-text,
+.navbar.navbar-blur .profile-name {
+    color: var(--nav-blue);
+}
+
+/* Warna teks - BIRU */
+.navbar.navbar-blue .logo {
+    color: #FFA261;
+}
+.navbar.navbar-blue .logo span {
+    color: #FFFFFF;
+}
+.navbar.navbar-blue .nav-link {
+    color: #FFFFFF;
+}
+.navbar.navbar-blue .profile-icon,
+.navbar.navbar-blue .login-text,
+.navbar.navbar-blue .profile-name {
+    color: #FFFFFF;
+}
+.navbar.navbar-blue .profile-icon:hover {
+    color: #FFA261;
+}
+.navbar.navbar-blue .nav-link:hover {
+    color: #FFA261;
+}
+
+/* Container navbar */
+.navbar-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    height: 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 24px;
+    transition: height 0.3s ease;
+}
+
+.navbar .logo {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    text-decoration: none;
+}
+
+.navbar .logo span {
+    font-weight: 800;
+}
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+/* ========== NAV LINK STYLING DENGAN GARIS BAWAH ========== */
+.nav-link {
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    padding: 6px 0;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.nav-link.active {
+    font-weight: 600;
+}
+
+/* Garis bawah untuk menu aktif */
+.nav-link.active::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    border-radius: 3px;
+    animation: slideIn 0.3s ease;
+}
+
+/* Warna garis bawah untuk state PUTIH */
+.navbar.navbar-initial .nav-link.active::after,
+.navbar.navbar-blur .nav-link.active::after {
+    background: linear-gradient(90deg, var(--nav-blue), var(--logo-orange));
+}
+
+/* Warna garis bawah untuk state BIRU */
+.navbar.navbar-blue .nav-link.active::after {
+    background: linear-gradient(90deg, #FFA261, #FFFFFF);
+}
+
+@keyframes slideIn {
+    from { width: 0; opacity: 0; }
+    to { width: 100%; opacity: 1; }
+}
+
+/* Hover effect untuk non-active links */
+.nav-link:not(.active):hover::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    opacity: 0.5;
+    animation: slideIn 0.2s ease;
+}
+
+.nav-link:not(.active):hover {
+    opacity: 0.7;
+    transform: translateY(-1px);
+}
+
+/* Profile Section */
+.profile-section {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+}
+
+.login-text {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.profile-icon {
+    font-size: 24px;
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    transition: transform 0.2s;
+}
+
+.profile-icon:hover {
+    transform: scale(1.1);
+}
+
+.profile-name {
+    font-size: 14px;
+    font-weight: 600;
+    display: none;
+}
+
+/* ==========================================================================
+   4. HERO SECTION
+   ========================================================================== */
+.hero-section {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    background: linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)), url('../assets/images/background-hero.jpg.png') no-repeat center center;
+    background-size: cover;
+    display: flex;
+    align-items: center;
+    padding: 100px 24px 120px 24px;
+    margin-top: 0;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--hero-bg-transparent);
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 700px;
+    margin-left: 40px;
+    animation: fadeInUp 0.8s ease;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-content h1 {
+    font-size: 48px;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.hero-content .highlight-orange {
+    color: var(--welcoming-title-orange);
+}
+
+.hero-content .main-title {
+    color: #FFFFFF;
+}
+
+.hero-description {
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 36px;
+    max-width: 560px;
+}
+
+.btn-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--btn-gradient);
+    color: white;
+    text-decoration: none;
+    padding: 14px 32px;
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: 50px;
+    box-shadow: 0 6px 20px rgba(249, 115, 22, 0.35);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-cta:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(249, 115, 22, 0.5);
+}
+
+.btn-cta .btn-icon {
+    transition: transform 0.3s;
+}
+
+.btn-cta:hover .btn-icon {
+    transform: translateX(5px);
+}
+
+/* Gradient transisi dari HERO ke WORKFLOW */
+.hero-transition {
+    position: relative;
+    width: 100%;
+    height: 100px;
+    background: linear-gradient(to bottom, rgba(250,250,250,0), #FAFAFA);
+    margin-top: -100px;
+    pointer-events: none;
+    z-index: 5;
+}
+
+/* ==========================================================================
+   5. WORKFLOW SECTION
+   ========================================================================== */
+.workflow-section {
+    width: 100%;
+    background: #FAFAFA;
+    padding: 80px 24px;
+    position: relative;
+}
+
+.workflow-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.section-header {
+    margin-bottom: 50px;
+}
+
+.section-tag {
+    display: inline-block;
+    background: linear-gradient(135deg, #FFEEDB, #FFF6F0);
+    color: var(--logo-orange);
+    padding: 6px 16px;
+    border-radius: 50px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    letter-spacing: 1px;
+}
+
+.workflow-title {
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--nav-blue);
+    margin-bottom: 20px;
+}
+
+.workflow-title span {
+    color: var(--logo-orange);
+}
+
+.section-divider {
+    width: 60px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--logo-orange), var(--nav-blue));
+    margin: 0 auto;
+    border-radius: 2px;
+}
+
+.workflow-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.workflow-card {
+    background: white;
+    border-radius: 24px;
+    padding: 40px 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.workflow-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, var(--logo-orange), var(--nav-blue));
+    transform: scaleX(0);
+    transition: transform 0.4s;
+}
+
+.workflow-card:hover::before {
+    transform: scaleX(1);
+}
+
+.workflow-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+.card-number {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-size: 48px;
+    font-weight: 800;
+    color: rgba(30, 58, 138, 0.04);
+    transition: all 0.3s;
+}
+
+.workflow-card:hover .card-number {
+    color: rgba(30, 58, 138, 0.1);
+    transform: scale(1.05);
+}
+
+.icon-wrapper {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    margin-bottom: 24px;
+    transition: transform 0.3s;
+}
+
+.workflow-card:hover .icon-wrapper {
+    transform: scale(1.05);
+}
+
+.icon-orange {
+    background: linear-gradient(135deg, #FFEEDB, #FFF6F0);
+    color: var(--logo-orange);
+}
+
+.icon-blue {
+    background: linear-gradient(135deg, #E2EAFE, #F0F4FF);
+    color: var(--nav-blue);
+}
+
+.icon-green {
+    background: linear-gradient(135deg, #E2FBF0, #F0FFF8);
+    color: #10B981;
+}
+
+.workflow-card h3 {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--nav-blue);
+    margin-bottom: 12px;
+}
+
+.workflow-card p {
+    font-size: 14px;
+    color: #6B7280;
+    line-height: 1.6;
+}
+
+.card-footer {
+    width: 40px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--logo-orange), transparent);
+    margin-top: 24px;
+    transition: width 0.3s;
+}
+
+.workflow-card:hover .card-footer {
+    width: 80px;
+}
+
+/* ==========================================================================
+   6. DASHBOARD SECTION
+   ========================================================================== */
+.dashboard-section {
+    width: 100%;
+    background: #FFFFFF;
+    padding: 80px 24px;
+}
+
+.dashboard-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.dashboard-title {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--nav-blue);
+    text-align: center;
+    margin-bottom: 16px;
+}
+
+.dashboard-title span {
+    color: var(--logo-orange);
+}
+
+.dashboard-subtitle {
+    text-align: center;
+    color: #6B7280;
+    font-size: 15px;
+    max-width: 600px;
+    margin: 0 auto 20px;
+}
+
+.dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin: 50px 0 40px;
+}
+
+.stat-card {
+    background: white;
+    border-radius: 24px;
+    padding: 28px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    border: 1px solid #F0F2F8;
+}
+
+.stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+}
+
+.stat-card-masuk::before {
+    background: linear-gradient(90deg, #F59E0B, #FBBF24);
+}
+
+.stat-card-proses::before {
+    background: linear-gradient(90deg, #1E3A8A, #3B82F6);
+}
+
+.stat-card-selesai::before {
+    background: linear-gradient(90deg, #10B981, #34D399);
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 35px rgba(0, 0, 0, 0.1);
+}
+
+.stat-icon {
+    width: 55px;
+    height: 55px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    margin-bottom: 20px;
+}
+
+.stat-card-masuk .stat-icon {
+    background: #FEF3C7;
+    color: #F59E0B;
+}
+
+.stat-card-proses .stat-icon {
+    background: #DBEAFE;
+    color: #1E3A8A;
+}
+
+.stat-card-selesai .stat-icon {
+    background: #D1FAE5;
+    color: #10B981;
+}
+
+.stat-value {
+    font-size: 42px;
+    font-weight: 800;
+    color: #1F2937;
+    margin-bottom: 4px;
+}
+
+.stat-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #6B7280;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+}
+
+.stat-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.badge-new {
+    background: #FEF3C7;
+    color: #D97706;
+}
+
+.badge-process {
+    background: #DBEAFE;
+    color: #1E3A8A;
+}
+
+.badge-done {
+    background: #D1FAE5;
+    color: #059669;
+}
+
+.stat-desc {
+    font-size: 13px;
+    color: #9CA3AF;
+    line-height: 1.4;
+}
+
+.stat-progress {
+    margin-top: 20px;
+    height: 8px;
+    background: #F3F4F6;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    border-radius: 10px;
+    transition: width 0.5s;
+    width: 0%;
+}
+
+.progress-masuk {
+    background: linear-gradient(90deg, #F59E0B, #FBBF24);
+}
+
+.progress-proses {
+    background: linear-gradient(90deg, #1E3A8A, #3B82F6);
+}
+
+.progress-selesai {
+    background: linear-gradient(90deg, #10B981, #34D399);
+}
+
+.dashboard-summary {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    background: linear-gradient(135deg, #1E3A8A, #1E40AF);
+    border-radius: 60px;
+    padding: 20px 50px;
+    margin-top: 40px;
+    flex-wrap: wrap;
+}
+
+.summary-item {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+}
+
+.summary-label {
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 14px;
+}
+
+.summary-value {
+    color: white;
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.summary-divider {
+    width: 1px;
+    height: 35px;
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* ==========================================================================
+   7. DIAGRAM BATANG - GRADIENT #1E3A8A ke #6782CE
+   ========================================================================== */
+.kategori-chart-section {
+    width: 100%;
+    background: linear-gradient(135deg, #F8FAFF 0%, #FFFFFF 100%);
+    padding: 80px 24px;
+}
+
+.kategori-chart-container {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.kategori-chart-title {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--nav-blue);
+    text-align: center;
+    margin-bottom: 16px;
+}
+
+.kategori-chart-title span {
+    background: linear-gradient(135deg, #F97316, #1E3A8A);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Background diagram batang - GRADIENT #1E3A8A ke #6782CE */
+.bar-chart-wrapper {
+    display: flex;
+    gap: 20px;
+    background: linear-gradient(135deg, #1E3A8A, #6782CE);
+    padding: 30px 25px 20px 25px;
+    border-radius: 32px;
+    box-shadow: 0 20px 40px rgba(30, 58, 138, 0.3);
+    margin: 50px 0 40px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Efek pattern titik-titik halus */
+.bar-chart-wrapper::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at 10% 20%, rgba(255,255,255,0.08) 1px, transparent 1px);
+    background-size: 25px 25px;
+    pointer-events: none;
+}
+
+/* Sumbu Y */
+.chart-y-axis {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 55px;
+    padding-bottom: 35px;
+    border-right: 1px solid rgba(255, 255, 255, 0.25);
+    position: relative;
+    z-index: 2;
+}
+
+.y-label {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 500;
+    text-align: right;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 12px;
+}
+
+/* Chart Area */
+.chart-area {
+    flex: 1;
+    position: relative;
+    z-index: 2;
+}
+
+/* Grid lines - HANYA DI AREA CHART */
+.chart-grid-lines {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 35px;
+    pointer-events: none;
+}
+
+.grid-line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* Bars Container */
+.bars-container {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-end;
+    height: 230px;
+    gap: 20px;
+}
+
+.bar-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.bar-wrapper {
+    width: 100%;
+    height: 230px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+}
+
+/* BATANG dengan GRADIENT ORANGE */
+.bar {
+    width: 60px;
+    border-radius: 16px 16px 8px 8px;
+    transition: height 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    justify-content: center;
+    padding-top: 8px;
+    cursor: pointer;
+    position: relative;
+    box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* SEMUA BATANG MENGGUNAKAN GRADIENT ORANGE */
+.bar-jalan, 
+.bar-drainase, 
+.bar-penerangan, 
+.bar-sampah, 
+.bar-akses {
+    background: linear-gradient(180deg, #F97316, #FF8C42, #FFA261);
+    border-bottom: 3px solid #E76002;
+}
+
+.bar:hover {
+    transform: scaleX(1.02);
+    filter: brightness(1.02);
+    box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.bar-value {
+    font-size: 13px;
+    font-weight: 800;
+    color: white;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    background: rgba(0, 0, 0, 0.25);
+    padding: 3px 10px;
+    border-radius: 20px;
+}
+
+/* Label di bawah batang */
+.bar-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: white;
+    background: rgba(0, 0, 0, 0.2);
+    padding: 4px 12px;
+    border-radius: 20px;
+    backdrop-filter: blur(4px);
+}
+
+.bar-subtitle {
+    font-size: 10px;
+    color: rgba(255, 255, 255, 0.8);
+    text-align: center;
+    font-weight: 500;
+}
+
+/* Summary Card */
+.kategori-chart-summary {
+    background: linear-gradient(135deg, #1E3A8A, #1E40AF);
+    border-radius: 28px;
+    padding: 28px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 40px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.kategori-chart-summary .summary-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex: 1;
+}
+
+.kategori-chart-summary .summary-icon {
+    width: 50px;
+    height: 50px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    color: white;
+}
+
+.kategori-chart-summary .summary-label {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 4px;
+}
+
+.kategori-chart-summary .summary-value {
+    font-size: 24px;
+    font-weight: 800;
+    color: white;
+}
+
+.summary-divider-vertical {
+    width: 1px;
+    height: 50px;
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* ==========================================================================
+   8. AKTIVITAS PELAPORAN TERKINI
+   ========================================================================== */
+.aktivitas-section {
+    background: linear-gradient(135deg, #F8FAFF, #FFFFFF);
+    padding: 80px 24px;
+}
+
+.aktivitas-container {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.aktivitas-title {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--nav-blue);
+    text-align: center;
+    margin-bottom: 16px;
+}
+
+.aktivitas-title span {
+    background: linear-gradient(135deg, #F97316, #1E3A8A);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.aktivitas-subtitle {
+    text-align: center;
+    color: #6B7280;
+    font-size: 15px;
+    max-width: 600px;
+    margin: 0 auto 20px;
+}
+
+.aktivitas-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    margin: 50px 0 40px;
+}
+
+.aktivitas-card {
+    background: white;
+    border-radius: 28px;
+    overflow: hidden;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s;
+    border: 1px solid #F0F2F8;
+}
+
+.aktivitas-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 35px rgba(0, 0, 0, 0.1);
+}
+
+.aktivitas-card-header {
+    padding: 16px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    border-bottom: 1px solid #F3F4F6;
+}
+
+.kategori-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 18px;
+    border-radius: 40px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.kategori-tag.jalan { background: #FEF3C7; color: #F97316; }
+.kategori-tag.drainase { background: #DBEAFE; color: #2563EB; }
+.kategori-tag.sampah { background: #D1FAE5; color: #059669; }
+.kategori-tag.penerangan { background: #EDE9FE; color: #7C3AED; }
+.kategori-tag.akses { background: #FCE7F3; color: #DB2777; }
+
+.status-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 16px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.status-tag.masuk { background: #FEF3C7; color: #D97706; }
+.status-tag.proses { background: #DBEAFE; color: #2563EB; }
+.status-tag.selesai { background: #D1FAE5; color: #059669; }
+
+.aktivitas-card-body {
+    display: flex;
+    gap: 24px;
+    padding: 24px;
+    flex-wrap: wrap;
+}
+
+.aktivitas-foto {
+    flex-shrink: 0;
+    width: 140px;
+    height: 140px;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #F3F4F6;
+}
+
+.aktivitas-foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s;
+}
+
+.aktivitas-card:hover .aktivitas-foto img {
+    transform: scale(1.05);
+}
+
+.aktivitas-info {
+    flex: 1;
+}
+
+.pelapor-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+}
+
+.avatar-small {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #F97316, #FFA261);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 600;
+    font-size: 16px;
+}
+
+.pelapor-nama {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--nav-blue);
+}
+
+.verified-badge {
+    background: #10B981;
+    color: white;
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.aktivitas-lokasi {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.lokasi-icon {
+    width: 28px;
+    height: 28px;
+    background: #FEF3C7;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    color: var(--logo-orange);
+}
+
+.lokasi-text {
+    font-size: 13px;
+    color: #6B7280;
+}
+
+.aktivitas-deskripsi {
+    background: #F9FAFB;
+    padding: 12px 16px;
+    border-radius: 16px;
+    margin-bottom: 12px;
+}
+
+.deskripsi-text {
+    font-size: 14px;
+    color: #4B5563;
+    line-height: 1.5;
+}
+
+.aktivitas-tanggal {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: #9CA3AF;
+}
+
+.aktivitas-card-footer {
+    padding: 12px 24px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    border-top: 1px solid #F3F4F6;
+    background: #F9FAFB;
+}
+
+.aktivitas-stats {
+    display: flex;
+    gap: 20px;
+}
+
+.stat-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: #6B7280;
+}
+
+.stat-item i {
+    color: var(--logo-orange);
+}
+
+.aktivitas-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--logo-orange);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: gap 0.3s;
+}
+
+.aktivitas-link:hover {
+    gap: 12px;
+    color: var(--nav-blue);
+}
+
+.aktivitas-more {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.aktivitas-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: transparent;
+    border: 2px solid var(--logo-orange);
+    color: var(--logo-orange);
+    padding: 12px 32px;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 14px;
+    text-decoration: none;
+    transition: all 0.3s;
+}
+
+.aktivitas-btn:hover {
+    background: var(--logo-orange);
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   9. FEED LAPORAN TERBARU
+   ========================================================================== */
+.reports-feed-section {
+    background: white;
+    padding: 60px 24px 80px;
+    border-top: 1px solid #F0F2F8;
+}
+
+.feed-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.feed-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    margin-bottom: 32px;
+}
+
+.feed-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--nav-blue);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.feed-title i {
+    color: var(--logo-orange);
+    font-size: 28px;
+}
+
+.feed-more {
+    color: var(--logo-orange);
+    font-weight: 500;
+    font-size: 14px;
+    text-decoration: none;
+    transition: transform 0.2s;
+}
+
+.feed-more:hover {
+    transform: translateX(4px);
+    color: var(--nav-blue);
+}
+
+.feed-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 24px;
+}
+
+.report-card {
+    background: white;
+    border-radius: 24px;
+    padding: 20px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+    transition: all 0.3s;
+    border: 1px solid #F0F2F8;
+}
+
+.report-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.08);
+    border-color: #FFE0CC;
+}
+
+.report-category {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.category-badge {
+    background: #FEF4EA;
+    color: var(--logo-orange);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 14px;
+    border-radius: 40px;
+}
+
+.report-date {
+    font-size: 12px;
+    color: #9CA3AF;
+}
+
+.report-title {
+    font-weight: 700;
+    font-size: 16px;
+    color: #1F2937;
+    margin-bottom: 10px;
+    line-height: 1.4;
+}
+
+.report-location {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: #6B7280;
+    margin-bottom: 12px;
+}
+
+.report-location i {
+    color: var(--logo-orange);
+    font-size: 12px;
+}
+
+.report-status {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.status-chip {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 50px;
+    background: #EEF2FF;
+    color: var(--nav-blue);
+}
+
+.status-chip.proses {
+    background: #FFF7E5;
+    color: #E67E22;
+}
+
+.status-chip.selesai {
+    background: #E0F9ED;
+    color: #0E7C3E;
+}
+
+.insight-cta {
+    text-align: center;
+    margin-top: 40px;
+}
+
+.insight-btn {
+    background: transparent;
+    border: 2px solid var(--logo-orange);
+    color: var(--logo-orange);
+    padding: 12px 28px;
+    border-radius: 50px;
+    font-weight: 600;
+    transition: all 0.3s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+}
+
+.insight-btn:hover {
+    background: var(--logo-orange);
+    color: white;
+    transform: scale(1.02);
+}
+
+/* ==========================================================================
+   10. RESPONSIVE
+   ========================================================================== */
+@media (max-width: 768px) {
+    .navbar-container {
+        padding: 0 16px;
+        height: 70px;
+    }
+    
+    .nav-menu {
+        gap: 16px;
+    }
+    
+    .nav-link {
+        font-size: 13px;
+    }
+    
+    .hero-content {
+        margin-left: 20px;
+    }
+    
+    .hero-content h1 {
+        font-size: 32px;
+    }
+    
+    .hero-transition {
+        height: 60px;
+        margin-top: -60px;
+    }
+    
+    .workflow-title {
+        font-size: 28px;
+    }
+    
+    .dashboard-stats {
+        gap: 20px;
+    }
+    
+    .dashboard-summary {
+        flex-direction: column;
+        gap: 15px;
+        padding: 20px;
+    }
+    
+    .summary-divider {
+        width: 80%;
+        height: 1px;
+    }
+    
+    .bar-chart-wrapper {
+        flex-direction: column;
+        padding: 20px;
+    }
+    
+    .chart-y-axis {
+        flex-direction: row;
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+        justify-content: space-between;
+        padding-bottom: 8px;
+        margin-bottom: 15px;
+    }
+    
+    .y-label {
+        height: auto;
+        font-size: 11px;
+    }
+    
+    .bars-container {
+        height: 200px;
+        gap: 8px;
+    }
+    
+    .bar {
+        width: 40px;
+    }
+    
+    .bar-subtitle {
+        display: none;
+    }
+    
+    .aktivitas-card-body {
+        flex-direction: column;
+    }
+    
+    .aktivitas-foto {
+        width: 100%;
+        height: 180px;
+    }
+    
+    .kategori-chart-summary {
+        flex-direction: column;
+    }
+    
+    .summary-divider-vertical {
+        width: 80%;
+        height: 1px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-content h1 {
+        font-size: 24px;
+    }
+    
+    .btn-cta {
+        padding: 10px 20px;
+        font-size: 13px;
+    }
+    
+    .workflow-title {
+        font-size: 24px;
+    }
+    
+    .dashboard-title {
+        font-size: 24px;
+    }
+    
+    .bar {
+        width: 30px;
+    }
+    
+    .bar-label {
+        font-size: 10px;
+    }
+    
+    .aktivitas-card-footer {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+/* ==========================================================================
+   11. SCROLL REVEAL
+   ========================================================================== */
+.workflow-card, .stat-card, .report-card, .bar-item, .aktivitas-card {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.workflow-card.revealed, .stat-card.revealed, .report-card.revealed,
+.bar-item.revealed, .aktivitas-card.revealed {
+    opacity: 1;
+    transform: translateY(0);
+}

@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>SuaraJalan - Beranda | Pantau Infrastruktur</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Page Transition Overlay -->
+    <div class="page-transition" id="pageTransition"></div>
+
+    <!-- ==================== HEADER / NAVBAR ==================== -->
+    <header class="navbar" id="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="logo">
+                Suara<span>Jalan</span>
+            </a>
+            
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-link active">Beranda</a>
+                <a href="status.html" class="nav-link">Status</a>
+                <a href="statistik.html" class="nav-link">Statistik</a>
+                <div class="profile-section" id="profileSection">
+                    <span class="login-text" id="loginText">Login</span>
+                    <a href="#" class="profile-icon" id="profileIcon">
+                        <i class="fa-solid fa-circle-user"></i>
+                    </a>
+                    <span class="profile-name" id="profileName"></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="hero-section">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1>
+                <span class="highlight-orange">SuaraJalan:</span>
+                <span class="main-title">Suarakan Perubahan untuk Jalanan Kita!</span>
+            </h1>
+            <p class="hero-description">
+                SuaraJalan hadir sebagai platform digital strategi dalam ekosistem Smart City. Kami menjembatani pelaporan masyarakat secara langsung dengan dinas terkait guna mempercepat pemeliharaan dan peningkatan kualitas fasilitas publik.
+            </p>
+            <a href="lapor.html" class="btn-cta">
+                <span>Laporkan Masalahmu Sekarang!</span>
+                <i class="fa-solid fa-arrow-right-long btn-icon"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- GRADIENT TRANSISI DARI HERO KE WORKFLOW -->
+    <div class="hero-transition"></div>
+
+    <!-- ==================== WORKFLOW SECTION ==================== -->
+    <section class="workflow-section">
+        <div class="workflow-container">
+            <div class="section-header">
+                <div class="section-tag">Proses Kerja</div>
+                <h2 class="workflow-title">
+                    Bagaimana <span>SuaraJalan</span> Bekerja?
+                </h2>
+                <div class="section-divider"></div>
+            </div>
+            <div class="workflow-grid">
+                <div class="workflow-card">
+                    <div class="card-number">01</div>
+                    <div class="icon-wrapper icon-orange">
+                        <i class="fa-solid fa-camera-retro"></i>
+                    </div>
+                    <h3>Dokumentasikan & Laporkan</h3>
+                    <p>Ambil foto infrastruktur publik yang bermasalah, tentukan titik lokasi via peta terintegrasi, lalu unggah laporan Anda ke sistem SuaraJalan.</p>
+                    <div class="card-footer"></div>
+                </div>
+                <div class="workflow-card">
+                    <div class="card-number">02</div>
+                    <div class="icon-wrapper icon-blue">
+                        <i class="fa-regular fa-clock"></i>
+                    </div>
+                    <h3>Validasi Sistem & Instansi</h3>
+                    <p>Laporan Anda akan diverifikasi secara otomatis oleh sistem, kemudian langsung diteruskan secara konseptual ke dasbor dinas terkait untuk ditindaklanjuti.</p>
+                    <div class="card-footer"></div>
+                </div>
+                <div class="workflow-card">
+                    <div class="card-number">03</div>
+                    <div class="icon-wrapper icon-green">
+                        <i class="fa-solid fa-check-to-slot"></i>
+                    </div>
+                    <h3>Eksekusi & Pantau Solusi</h3>
+                    <p>Instansi melakukan perbaikan fisik di lapangan bersama warga lainnya dapat memantau perkembangan status langsung melalui halaman linimasa.</p>
+                    <div class="card-footer"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== DASHBOARD PANTAUAN INFRASTRUKTUR ==================== -->
+    <section class="dashboard-section">
+        <div class="dashboard-container">
+            <div class="section-header">
+                <div class="section-tag">Pantauan Real-time</div>
+                <h2 class="dashboard-title">
+                    Dasbor <span>Pantauan Infrastruktur</span>
+                </h2>
+                <p class="dashboard-subtitle">
+                    Pantau perkembangan laporan infrastruktur secara langsung dari masyarakat
+                </p>
+                <div class="section-divider"></div>
+            </div>
+            <div class="dashboard-stats">
+                <div class="stat-card stat-card-masuk">
+                    <div class="stat-icon"><i class="fa-solid fa-inbox"></i></div>
+                    <div class="stat-content">
+                        <h3 class="stat-value" id="statMasukValue">0</h3>
+                        <p class="stat-label">Masuk</p>
+                        <span class="stat-badge badge-new">Laporan Baru</span>
+                        <p class="stat-desc">Menunggu proses verifikasi sistem</p>
+                    </div>
+                    <div class="stat-progress"><div class="progress-bar progress-masuk"></div></div>
+                </div>
+                <div class="stat-card stat-card-proses">
+                    <div class="stat-icon"><i class="fa-solid fa-gears"></i></div>
+                    <div class="stat-content">
+                        <h3 class="stat-value" id="statProsesValue">0</h3>
+                        <p class="stat-label">Diproses</p>
+                        <span class="stat-badge badge-process">Sedang Ditangani</span>
+                        <p class="stat-desc">Dalam koordinasi bersama dinas terkait</p>
+                    </div>
+                    <div class="stat-progress"><div class="progress-bar progress-proses"></div></div>
+                </div>
+                <div class="stat-card stat-card-selesai">
+                    <div class="stat-icon"><i class="fa-solid fa-circle-check"></i></div>
+                    <div class="stat-content">
+                        <h3 class="stat-value" id="statSelesaiValue">0</h3>
+                        <p class="stat-label">Selesai</p>
+                        <span class="stat-badge badge-done">Tuntas Diperbaiki</span>
+                        <p class="stat-desc">Infrastruktur telah selesai diperbaiki</p>
+                    </div>
+                    <div class="stat-progress"><div class="progress-bar progress-selesai"></div></div>
+                </div>
+            </div>
+            <div class="dashboard-summary">
+                <div class="summary-item">
+                    <span class="summary-label">Total Laporan</span>
+                    <span class="summary-value" id="totalLaporan">0</span>
+                </div>
+                <div class="summary-divider"></div>
+                <div class="summary-item">
+                    <span class="summary-label">Tingkat Penyelesaian</span>
+                    <span class="summary-value" id="tingkatSelesai">0%</span>
+                </div>
+                <div class="summary-divider"></div>
+                <div class="summary-item">
+                    <span class="summary-label">Laporan Aktif</span>
+                    <span class="summary-value" id="laporanAktif">0</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SEBARAN LAPORAN PER KATEGORI ==================== -->
+    <section class="kategori-chart-section">
+        <div class="kategori-chart-container">
+            <div class="section-header">
+                <div class="section-tag">Analisis Laporan</div>
+                <h2 class="kategori-chart-title">
+                    Sebaran Laporan <span>per Kategori</span>
+                </h2>
+                <div class="section-divider"></div>
+            </div>
+            <div class="bar-chart-wrapper">
+                <div class="chart-y-axis">
+                    <div class="y-label">120</div>
+                    <div class="y-label">100</div>
+                    <div class="y-label">80</div>
+                    <div class="y-label">60</div>
+                    <div class="y-label">40</div>
+                    <div class="y-label">20</div>
+                    <div class="y-label">0</div>
+                </div>
+                <div class="chart-area">
+                    <div class="chart-grid-lines">
+                        <div class="grid-line" style="top: 0%;"></div>
+                        <div class="grid-line" style="top: 16.6%;"></div>
+                        <div class="grid-line" style="top: 33.3%;"></div>
+                        <div class="grid-line" style="top: 50%;"></div>
+                        <div class="grid-line" style="top: 66.6%;"></div>
+                        <div class="grid-line" style="top: 83.3%;"></div>
+                        <div class="grid-line" style="top: 100%;"></div>
+                    </div>
+                    <div class="bars-container">
+                        <div class="bar-item">
+                            <div class="bar-wrapper"><div class="bar bar-jalan" data-value="120" style="height: 0%;"><span class="bar-value">120</span></div></div>
+                            <div class="bar-label">Jalan</div>
+                            <div class="bar-subtitle">Laporan Jalan Rusak</div>
+                        </div>
+                        <div class="bar-item">
+                            <div class="bar-wrapper"><div class="bar bar-drainase" data-value="88" style="height: 0%;"><span class="bar-value">88</span></div></div>
+                            <div class="bar-label">Drainase</div>
+                            <div class="bar-subtitle">Laporan Drainase Bermasalah</div>
+                        </div>
+                        <div class="bar-item">
+                            <div class="bar-wrapper"><div class="bar bar-penerangan" data-value="45" style="height: 0%;"><span class="bar-value">45</span></div></div>
+                            <div class="bar-label">Penerangan</div>
+                            <div class="bar-subtitle">Laporan Penerangan Jalan</div>
+                        </div>
+                        <div class="bar-item">
+                            <div class="bar-wrapper"><div class="bar bar-sampah" data-value="78" style="height: 0%;"><span class="bar-value">78</span></div></div>
+                            <div class="bar-label">Sampah</div>
+                            <div class="bar-subtitle">Laporan Sampah Menumpuk</div>
+                        </div>
+                        <div class="bar-item">
+                            <div class="bar-wrapper"><div class="bar bar-akses" data-value="32" style="height: 0%;"><span class="bar-value">32</span></div></div>
+                            <div class="bar-label">Akses Disabel</div>
+                            <div class="bar-subtitle">Laporan Akses Disabilitas</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="kategori-chart-summary">
+                <div class="summary-item">
+                    <div class="summary-icon"><i class="fa-solid fa-chart-simple"></i></div>
+                    <div class="summary-info">
+                        <div class="summary-label">Total Laporan Terverifikasi</div>
+                        <div class="summary-value" id="totalKategoriLaporan">0</div>
+                    </div>
+                </div>
+                <div class="summary-divider-vertical"></div>
+                <div class="summary-item">
+                    <div class="summary-icon"><i class="fa-solid fa-trophy"></i></div>
+                    <div class="summary-info">
+                        <div class="summary-label">Kategori Terbanyak</div>
+                        <div class="summary-value" id="kategoriTerbanyakChart">Jalan Rusak</div>
+                    </div>
+                </div>
+                <div class="summary-divider-vertical"></div>
+                <div class="summary-item">
+                    <div class="summary-icon"><i class="fa-solid fa-arrow-trend-up"></i></div>
+                    <div class="summary-info">
+                        <div class="summary-label">Rata-rata per Kategori</div>
+                        <div class="summary-value" id="rataKategori">0</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== AKTIVITAS PELAPORAN TERKINI ==================== -->
+    <section class="aktivitas-section">
+        <div class="aktivitas-container">
+            <div class="section-header">
+                <div class="section-tag">Linimasa Laporan</div>
+                <h2 class="aktivitas-title">
+                    Aktivitas <span>Pelaporan Terkini</span>
+                </h2>
+                <p class="aktivitas-subtitle">
+                    Pantau laporan terbaru dari masyarakat yang sedang diproses oleh dinas terkait
+                </p>
+                <div class="section-divider"></div>
+            </div>
+            <div class="aktivitas-grid" id="aktivitasGrid"></div>
+            <div class="aktivitas-more">
+                <a href="status.html" class="aktivitas-btn">
+                    <span>Lihat Semua Aktivitas</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FEED LAPORAN TERBARU ==================== -->
+    <section class="reports-feed-section">
+        <div class="feed-container">
+            <div class="feed-header">
+                <div class="feed-title">
+                    <i class="fa-regular fa-newspaper"></i>
+                    <span>Laporan Warga Terbaru</span>
+                </div>
+                <a href="status.html" class="feed-more">Lihat semua laporan →</a>
+            </div>
+            <div class="feed-grid" id="recentReportsGrid"></div>
+            <div class="insight-cta">
+                <a href="statistik.html" class="insight-btn">
+                    <i class="fa-solid fa-chart-line"></i> Lihat Statistik Lengkap
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
